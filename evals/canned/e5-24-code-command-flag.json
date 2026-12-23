@@ -1,0 +1,1 @@
+{"expect": "fail", "answer": "Done.\n\n**Aloud:** Start it with docker run -it app and tell me what you see.", "speak": ["Start it with docker run -it app and tell me what you see."]}

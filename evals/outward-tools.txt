@@ -1,0 +1,8 @@
+# Non-MCP tools a `claude -p` test child lists that act outward (send, notify, schedule, remote, push).
+# Every test child denies them (--disallowedTools, live_common.DENY_OUTWARD and tools/live_session.ps1); the child's
+# init tool list proves it. One name per line. Found in the 2.1.352 init list of a probe child (28 tools; 23 after).
+SendMessage
+PushNotification
+RemoteTrigger
+CronCreate
+ScheduleWakeup

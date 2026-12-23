@@ -1,0 +1,22 @@
+{"kind": "version", "version": "2.1.353", "base": "2.1.353", "builtAt": "x"}
+{"kind": "event", "name": "session.start", "isInteractive": true, "surface": "terminal"}
+{"kind": "event", "name": "helper.line", "line": {"ev": "ready", "protocol": 1}}
+{"kind": "event", "name": "helper.line", "line": {"ev": "text", "seq": 1, "text": "Create probe.txt."}}
+{"kind": "effect", "name": "prompt.fill", "mode": "append", "id": 1, "text": "Create probe.txt. ", "isFilled": true}
+{"kind": "event", "name": "helper.line", "line": {"ev": "cmd", "seq": 2, "name": "send"}}
+{"kind": "effect", "name": "prompt.clear", "purpose": "send", "id": 2, "text": "Create probe.txt.", "isFilled": true}
+{"kind": "effect", "name": "prompt.submit", "id": 3, "text": "Create probe.txt."}
+{"kind": "event", "name": "prompt.submit.result", "id": 3, "ok": true}
+{"kind": "effect", "name": "helper.op", "op": {"op": "tone", "name": "sent"}, "sent": true}
+{"kind": "event", "name": "session.state", "status": "busy"}
+{"kind": "event", "name": "session.state", "status": "waiting", "waitingFor": "permission prompt"}
+{"kind": "effect", "name": "helper.op", "op": {"op": "speak", "id": "s1", "text": "Permission needed", "reply": false}, "sent": true}
+{"kind": "event", "name": "helper.line", "line": {"ev": "text", "seq": 3, "text": "extra"}}
+{"kind": "event", "name": "helper.line", "line": {"ev": "cmd", "seq": 4, "name": "send"}}
+{"kind": "effect", "name": "helper.op", "op": {"op": "tone", "name": "nothing"}, "sent": true}
+{"kind": "event", "name": "helper.line", "line": {"ev": "cmd", "seq": 5, "name": "scratch"}}
+{"kind": "effect", "name": "prompt.clear", "purpose": "scratch", "id": 4, "text": "", "isFilled": true}
+{"kind": "effect", "name": "helper.op", "op": {"op": "tone", "name": "cleared"}, "sent": true}
+{"kind": "event", "name": "helper.line", "line": {"ev": "cmd", "seq": 6, "name": "readback"}}
+{"kind": "effect", "name": "helper.op", "op": {"op": "tone", "name": "nothing"}, "sent": true}
+{"kind": "event", "name": "session.state", "status": "busy"}

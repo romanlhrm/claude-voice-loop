@@ -1,0 +1,1 @@
+{"expect": "fail", "answer": "Here is the format I will use:\n\n```\n**Aloud:** I created summary.txt.\n```\n\nThe file is ready.", "speak": ["I created summary.txt."]}

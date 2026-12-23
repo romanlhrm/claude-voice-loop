@@ -1,0 +1,7 @@
+tests/fixtures/audio/
+__pycache__/
+addon/.claude-plugin/types/
+*.done
+addon/tsconfig.json
+evals/runs.log
+evals/labels.md

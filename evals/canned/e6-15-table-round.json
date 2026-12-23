@@ -1,0 +1,1 @@
+{"expect": "fail", "answer": "| # | Question |\n|---|---|\n| 1 | Spreadsheet or database? |\n| 2 | Email or text? |\n\n**Aloud:** Spreadsheet or database? I suggest the spreadsheet.", "speak": ["Spreadsheet or database? I suggest the spreadsheet."]}

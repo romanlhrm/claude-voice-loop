@@ -1,0 +1,1 @@
+{"expect": "fail", "answer": "I read the three files and found the bug.\n\n**Aloud:** I read the three files and found the bug in the rounding step. It adds the fee twice when the invoice has two lines. I fixed it and ran the checks, and all of them pass now.", "speak": ["I read the three files and found the bug"]}

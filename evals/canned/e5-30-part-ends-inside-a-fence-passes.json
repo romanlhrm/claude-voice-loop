@@ -1,0 +1,1 @@
+{"expect": "pass", "answer": "Done.\n\n**Aloud:** Here is the change.\n```python\nx_0 = compute(0)\nx_1 = compute(1)\nx_2 = compute(2)\nx_3 = compute(3)\nx_4 = compute(4)\nx_5 = compute(5)\nx_6 = compute(6)\nx_7 = compute(7)\nx_8 = compute(8)\nx_9 = compute(9)", "speak": ["Here is the change. The rest is on screen."]}

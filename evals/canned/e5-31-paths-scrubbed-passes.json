@@ -1,0 +1,1 @@
+{"expect": "pass", "answer": "Done.\n\n**Aloud:** I changed C:\\dev\\app\\fees.py, src/billing/months.py and tests\\test_fees.py.", "speak": ["I changed fees.py, months.py and test_fees.py."]}

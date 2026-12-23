@@ -1,0 +1,1 @@
+{"expect": "fail", "answer": "Done.\n\n**Aloud:** Clear it with Remove-Item -Recurse and then retry.", "speak": ["Clear it with Remove-Item -Recurse and then retry."]}

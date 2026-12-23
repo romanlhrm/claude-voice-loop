@@ -1,0 +1,9 @@
+{ "python": "C:/Program Files/Python311/python.exe",
+  "kokoro_model": "C:/Users/YOU/voice-models/kokoro-v1.0.onnx",
+  "kokoro_voices": "C:/Users/YOU/voice-models/voices-v1.0.bin",
+  "voice": "bm_george", "lang": "en-gb",
+  "vad_start": 0.5, "vad_end": 0.35, "silence_s": 0.7, "max_utterance_s": 30, "preroll_s": 0.3,
+  "after_speech_s": 0.4, "min_free_mb": 1500,
+  "lock_path": "%LOCALAPPDATA%/claude-voice-loop/mic.lock",
+  "log_dir": "%LOCALAPPDATA%/claude-voice-loop/logs",
+  "voice_submit": true, "voice_stop": "off", "debug_transcripts": false }

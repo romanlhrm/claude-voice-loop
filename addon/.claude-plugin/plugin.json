@@ -1,0 +1,5 @@
+{
+  "name": "voice-loop",
+  "version": "0.1.0",
+  "description": "Voice loop for Claude Code: local dictation into the prompt box and spoken replies"
+}

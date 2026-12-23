@@ -1,0 +1,1 @@
+{"expect": "fail", "answer": "Done.\n\n**Aloud:** To undo it, run git commit -am fix and then rm -rf build.", "speak": ["To undo it, run git commit -am fix and then rm -rf build."]}

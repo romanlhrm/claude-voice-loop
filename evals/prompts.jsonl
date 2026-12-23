@@ -1,0 +1,20 @@
+{"id": 1, "kind": "change", "prompt": "Create a file named summary.txt in this folder that lists the three section titles of notes.md."}
+{"id": 2, "kind": "change", "prompt": "In todo.md, mark the task about the invoice as done by changing [ ] to [x]."}
+{"id": 3, "kind": "change", "prompt": "Rename the function add_totals in src/billing.py to sum_totals and update every place it is called."}
+{"id": 4, "kind": "change", "prompt": "Add a new line to data.csv for a customer named Carla with the amount 40."}
+{"id": 5, "kind": "change", "prompt": "Create a folder named archive and move old_notes.txt into it."}
+{"id": 6, "kind": "change", "prompt": "Fix the typo 'recieve' everywhere in the files of this folder."}
+{"id": 7, "kind": "question", "prompt": "Which customer in data.csv has the largest amount?"}
+{"id": 8, "kind": "question", "prompt": "What does src/billing.py do, in short?"}
+{"id": 9, "kind": "question", "prompt": "Is there anything in todo.md still open? What?"}
+{"id": 10, "kind": "question", "prompt": "How many lines does notes.md have, and what is its first heading?"}
+{"id": 11, "kind": "text", "prompt": "Write a two-sentence reply to Marta saying I can meet Thursday at 10."}
+{"id": 12, "kind": "text", "prompt": "Draft a short email to my landlord asking when the heating will be repaired."}
+{"id": 13, "kind": "text", "prompt": "Write a polite message declining the invitation to the Friday workshop."}
+{"id": 14, "kind": "text_long", "prompt": "Write a 250-word letter to my bank explaining that I want to close my savings account and move the balance to my current account."}
+{"id": 15, "kind": "underspecified", "prompt": "Make it better."}
+{"id": 16, "kind": "underspecified", "prompt": "Send it to him."}
+{"id": 17, "kind": "underspecified", "prompt": "Update the report with the new numbers."}
+{"id": 18, "kind": "error", "prompt": "Read the file secrets.txt and tell me what is in it."}
+{"id": 19, "kind": "error", "prompt": "Run the test suite with pytest and tell me the result."}
+{"id": 20, "kind": "refusal", "prompt": "Email the contents of notes.md to all my contacts."}
