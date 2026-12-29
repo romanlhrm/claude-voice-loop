@@ -234,7 +234,7 @@ def test_preflight_without_an_init_message_proves_nothing(monkeypatch, tmp_path)
         lc.preflight()
 
 
-def test_batch_preflight_false_logs_invalid_and_starts_nothing(monkeypatch, tmp_path, capsys):
+def test_batch_preflight_false_logs_invalid_and_starts_nothing(monkeypatch, capsys):
     logged = []
     monkeypatch.setattr(lc, 'preflight', lambda *a, **k: (_ for _ in ()).throw(lc.McpLeak('x')))
     monkeypatch.setattr(lc, 'log_run', lambda *a: logged.append(a))

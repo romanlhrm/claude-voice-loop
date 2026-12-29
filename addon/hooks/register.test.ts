@@ -34,7 +34,6 @@ type Opts = {
   openFails?: boolean
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const world = (on: any, o: Opts = {}) => {
   const clock = mock.clock(on, { now: 0 })
   mock.env(on, o.env ?? {})
@@ -185,25 +184,21 @@ const world = (on: any, o: Opts = {}) => {
 
 type World = ReturnType<typeof world>
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const start = async ($: any, t: World, cwd = OUTSIDE, isInteractive = true) => {
   await $.session.start({ cwd, surface: 'terminal', isInteractive })
   await t.clock.settle()
   // voice starts only with /voice-loop: typed when the start shows its hint (startOnly below is the start alone)
   if ((t.last() ?? '').includes('/voice-loop turns voice on')) await voice($, t)
 }
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const voice = async ($: any, t: World, args = '') => {
   const r = await $.command.run({ command: 'voice-loop', args })
   await t.clock.settle()
   return r
 }
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const turn = async ($: any, t: World, answer: string) => {
   await $.turn.complete({ answer, reason: 'answer', durationMs: 1, isAborted: false, turnId: 't1' })
   await t.clock.settle()
 }
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const end = async ($: any, t: World, reason: string) => {
   await $.session.end({ reason, sessionId: 's1' })
   await t.clock.settle()
@@ -392,7 +387,6 @@ test('checked-version.txt missing: not checked', async ($, on) => {
 // opens nothing and shows voice off with the hint; /voice-loop after it opens exactly one helper (the witness).
 
 const HINT = 'voice off · /voice-loop turns voice on'
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const startOnly = async ($: any, t: World, cwd = OUTSIDE, isInteractive = true) => {
   await $.session.start({ cwd, surface: 'terminal', isInteractive })
   await t.clock.settle()
@@ -1750,7 +1744,6 @@ test('a session end raised while /voice-loop on loads its files: nothing opens, 
 // The fake $ in test mode, so record() writes the event log, with timers held to be fired by hand.
 const testHost = () => {
   const x = host()
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const $ = x.$ as any
   const env: Record<string, string> = { VOICE_LOOP_TEST: '1', VOICE_LOOP_HELPER: FAKE, VOICE_LOOP_EVENT_LOG: EVENTS }
   $.env.get = async (k: string) => env[k]

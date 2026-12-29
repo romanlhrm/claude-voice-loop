@@ -112,7 +112,6 @@ const utf8Bytes = (s: string): number => {
 // The test-mode event log (schema in docs/api-check.md, « Event log schema (C6) »). $.fs has no append: the current
 // part is kept in memory and rewritten whole; past 2 MiB a new part starts (`.1`, `.2`), its first line the version
 // line again. A failed write is shown on the status line, never swallowed.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const record = ($: any, kind: 'event' | 'effect' | 'version', name: string, fields: Record<string, unknown> = {}) => {
   if (!setup?.eventLog) return
   const line = kind === 'version' ? JSON.stringify({ kind, t: Date.now(), ...fields }) : JSON.stringify({ t: Date.now(), kind, name, ...fields })
@@ -138,7 +137,6 @@ const record = ($: any, kind: 'event' | 'effect' | 'version', name: string, fiel
   )
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const show = ($: any) => {
   if (!st) return
   // Kept apart from the reducer's note, so it never hides a fatal cause (I1) through the exit.
@@ -149,7 +147,6 @@ const show = ($: any) => {
 }
 
 // The one queue. A failure inside a turn is logged and the queue goes on.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const run = ($: any, fn: () => Promise<void>): Promise<void> => {
   pump = pump.then(fn).catch(err => record($, 'event', 'error', { error: String(err) }))
   return pump
@@ -160,7 +157,6 @@ const pendingId = (s: VoiceState, id: number): boolean =>
 
 // `since`: for a voice start, the cut count when it was asked for. Required: a voice start without one, or after a cut
 // raised since, opens nothing (fail-closed). Every other event ignores it.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const dispatch = async ($: any, ev: Event, since?: number): Promise<void> => {
   if (!st) return
   const box = String((await $.prompt.read())?.text ?? '')
@@ -189,14 +185,12 @@ const dispatch = async ($: any, ev: Event, since?: number): Promise<void> => {
 }
 
 // The one way a voice start enters dispatch: its `since` is required here (clause 6).
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const dispatchOn = async ($: any, since: number): Promise<void> =>
   dispatch($, { kind: 'voice', on: true, now: await $.clock.now(), helper: setup?.helper ?? 'real' }, since)
 
 // Clause 6 with clause 1: a box effect (append, clear, submit) is issued only while its id is still pending. A
 // non-clear session end reduced in its hook while this turn waited forgot every pending id, so nothing is written to
 // the box or sent after it (what was already handed to the host can still land: README L8).
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const stillPending = ($: any, id: number): boolean => {
   if (st && pendingId(st, id)) return true
   record($, 'event', 'effect.abandoned', { id })
@@ -204,7 +198,6 @@ const stillPending = ($: any, id: number): boolean => {
 }
 
 // S3: the send's second read. One that fails is null, so it never equals a box.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const readBox = async ($: any): Promise<string | null> => {
   try {
     return String((await $.prompt.read())?.text ?? '')
@@ -214,7 +207,6 @@ const readBox = async ($: any): Promise<string | null> => {
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const fill = async ($: any, text: string, mode: 'append' | 'replace'): Promise<Filled> => {
   fills++
   try {
@@ -230,7 +222,6 @@ const fill = async ($: any, text: string, mode: 'append' | 'replace'): Promise<F
 
 // D15: the submit is never awaited inside the pump. Exactly one result per submit: a `{ drop }` answer or a throw
 // is `ok: false` (the reducer puts the text back).
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const submit = async ($: any, text: string, id: number) => {
   let ok = false
   try {
@@ -243,7 +234,6 @@ const submit = async ($: any, text: string, id: number) => {
   await run($, () => dispatch($, { kind: 'submitResult', id, text, ok }))
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const perform = async ($: any, fx: Effect, box: string, since: number | undefined) => {
   if (('append' in fx || 'clearBox' in fx || 'submit' in fx) && !stillPending($, fx.id)) return
   if ('append' in fx) {
@@ -286,7 +276,6 @@ const perform = async ($: any, fx: Effect, box: string, since: number | undefine
 }
 
 // A stop is kept until it settles, so a session end awaits only pending ones; a failed stop is logged, never thrown.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const stopTracked = ($: any): Promise<void> => {
   const p: Promise<void> = stop($)
     .catch(err => record($, 'event', 'process.stop.error', { error: String(err) }))
@@ -296,7 +285,6 @@ const stopTracked = ($: any): Promise<void> => {
 }
 
 // With no helper (test mode, VOICE_LOOP_HELPER=off) the op is only logged: that is where the E5 runs read `speak`.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const send = async ($: any, h: Handle | null, op: HelperOp | { op: 'quit' }) => {
   record($, 'effect', 'helper.op', { op, sent: h !== null })
   if (!h) return
@@ -311,7 +299,6 @@ const send = async ($: any, h: Handle | null, op: HelperOp | { op: 'quit' }) => 
 // that stopped draining its input. Past the bound the turn goes on and the send is recorded when it settles. The host
 // keeps sends in order, so every later send to that helper waits behind the stuck one: those go out unawaited until
 // it settles.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const sendBounded = ($: any, h: Handle | null, op: HelperOp): Promise<void> => {
   const sent = send($, h, op)
   if (!h || h.stuck) return Promise.resolve()
@@ -345,7 +332,6 @@ const sendBounded = ($: any, h: Handle | null, op: HelperOp): Promise<void> => {
 }
 
 // The load timer (D18) ticks once a second while voice is starting, and only then.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const keepTicker = ($: any) => {
   const starting = st?.voice === 'starting'
   if (starting && !ticker) {
@@ -356,13 +342,11 @@ const keepTicker = ($: any) => {
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const tick = async ($: any) => {
   const now = await $.clock.now()
   await run($, () => dispatch($, { kind: 'tick', now }))
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const open = async ($: any, since: number | undefined) => {
   if (!setup || !argv || since !== lastCut) return
   let opened
@@ -391,7 +375,6 @@ const open = async ($: any, since: number | undefined) => {
 // its hook. With a stdout line from the old helper in flight (N-b), the read loop is parked behind the pump turn that
 // awaits this stop, so the exit piece is not read and only the 2 s timer ends the wait: that path always takes the
 // full 2 s.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const stop = async ($: any) => {
   const h = current
   current = null
@@ -439,7 +422,6 @@ const stop = async ($: any) => {
 
 // Pieces, not lines: a buffer split on newline. A line from a handle that is no longer the current one is dropped,
 // checked when its turn in the pump comes, so a /voice off and on queued ahead of it cannot let it through.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const readLoop = async ($: any, h: Handle) => {
   let buffer = ''
   for (;;) {
@@ -485,7 +467,6 @@ const readLoop = async ($: any, h: Handle) => {
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const dropped = async ($: any, raw: string) => {
   record($, 'event', 'helper.line.dropped', { raw: raw.slice(0, 2000) })
   // Clause 2: heard text that is dropped is counted on the status line.
@@ -502,7 +483,6 @@ const dropped = async ($: any, raw: string) => {
 
 // Strict parse: not JSON, or not an object, is a bad line; an object without a string `ev` is logged and never
 // reduced; anything else goes to the reducer, which ignores an unknown `ev`.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const helperLine = async ($: any, raw: string) => {
   let parsed: unknown
   try {
@@ -523,7 +503,6 @@ const helperLine = async ($: any, raw: string) => {
   await dispatch($, line as HelperLine)
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const readFile = async ($: any, path: string): Promise<string | null> => {
   try {
     const text = await $.fs.read(path)
@@ -535,7 +514,6 @@ const readFile = async ($: any, path: string): Promise<string | null> => {
 
 // The two files Roman writes (Input contract point 4), read at start and again at each /voice on. Any problem keeps
 // voice off and names the file (D11: an unreadable config counts as voice_submit false).
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const loadFiles = async ($: any): Promise<string | null> => {
   if (!setup) return 'not set up'
   const configPath = join(setup.root, 'voice-loop.config.json')
@@ -601,7 +579,6 @@ const loadFiles = async ($: any): Promise<string | null> => {
 }
 
 // `since`: the cut count when session.start was raised, read before `next(e)` (S1): a cut raised since has moved it.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const start = async ($: any, e: { cwd: string; isInteractive: boolean; surface: unknown }, since: number) => {
   // D14: the test switches count only with VOICE_LOOP_TEST=1 in a session whose folder is under the test root.
   const testMode = (await $.env.get('VOICE_LOOP_TEST')) === '1' && underRoot(e.cwd)
@@ -682,7 +659,6 @@ const start = async ($: any, e: { cwd: string; isInteractive: boolean; surface: 
   })
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const voiceCommand = async ($: any, args: string): Promise<string> => {
   if (!st || !setup) return 'voice is not available in this session'
   record($, 'event', 'command.run', { args })
@@ -731,7 +707,6 @@ const voiceCommand = async ($: any, args: string): Promise<string> => {
 }
 
 // N2, N-a, G-8: an on refused for a session end in flight; the status says why.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const sayEnded = ($: any) => {
   problem = null // N-a: the reply is the status text; the next start() reloads the files
   if (st) st = { ...st, note: 'session ended' }
@@ -740,7 +715,6 @@ const sayEnded = ($: any) => {
 
 // A key or a paste stops the speech (D6), observed only: `next(e)`'s answer is returned as it is, at once. An edit
 // raised while one of this add-on's own fills is in flight is ignored (preflight R14).
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const onPromptEdit = async ($: any, e: any, next: any) => {
   const result = await next(e)
   if (st) {
