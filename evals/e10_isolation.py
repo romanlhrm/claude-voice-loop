@@ -45,7 +45,6 @@ import live_common as lc
 
 REPO = lc.REPO
 LAUNCHER = REPO / 'launcher' / 'claude-voice.cmd'
-INSTALLED = LAUNCHER
 CLAUDE = Path.home() / '.claude'
 VARS = ['ANTHROPIC_API_KEY', 'VOICE_LOOP_TEST', 'VOICE_LOOP_HELPER', 'VOICE_LOOP_AUDIO_DIR', 'VOICE_LOOP_EVENT_LOG']
 SAY_OK = 'Reply with the word ok. Call no tool.'

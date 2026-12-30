@@ -10,9 +10,6 @@ const CONFIG = { python: PY, log_dir: '%LOCALAPPDATA%/claude-voice-loop/logs', v
 const BENCH = 'C:\\dev\\claude-voice-loop-bench\\run-1'
 const OUTSIDE = 'C:\\Users\\Sam\\project'
 const EVENTS = BENCH + '\\events.jsonl'
-const AUDIO = BENCH + '\\audio'
-const FAKE = '["C:/Program Files/Python311/python.exe", "-u", "C:/dev/claude-voice-loop/tests/fake_helper.py", "C:/x/s.jsonl"]'
-const COMPOSE = { model: 'm', promptModel: 'm', surfaces: ['terminal'], tools: [], outputStyle: null, traits: [] }
 const VERSION = '2.1.352'
 
 type Handle = { pieces: unknown[]; waiter: ((p: unknown) => void) | null; ops: Record<string, unknown>[]; closed: boolean }
@@ -39,7 +36,6 @@ type Opts = {
   fsReadGate?: () => Promise<void> | null
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const world = (on: any, o: Opts = {}) => {
   const clock = mock.clock(on, { now: 0 })
   mock.env(on, o.env ?? {})
@@ -207,26 +203,18 @@ const world = (on: any, o: Opts = {}) => {
 
 type World = ReturnType<typeof world>
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const start = async ($: any, t: World, cwd = OUTSIDE, isInteractive = true) => {
   await $.session.start({ cwd, surface: 'terminal', isInteractive })
   await t.clock.settle()
   // voice starts only with /voice-loop: typed when the start shows its hint
   if ((t.last() ?? '').includes('/voice-loop turns voice on')) await voice($, t)
 }
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const voice = async ($: any, t: World, args = '') => {
   const r = await $.command.run({ command: 'voice-loop', args })
   await t.clock.settle()
   return r
 }
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const end = async ($: any, t: World, reason: string) => {
-  await $.session.end({ reason, sessionId: 's1' })
-  await t.clock.settle()
-}
 // ================================ revA submit seam scenarios ================================
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const up = async ($: any, t: World) => {
   await start($, t)
   await t.emit(0, { ev: 'ready', protocol: 1 })
@@ -452,7 +440,6 @@ test('REVD-23 a text line queued behind a held turn, then /voice-loop off: dropp
 
 // ---- fix-offend: the round-B paths (S3's second read, S4's clear-result turn), gated on host calls ----
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const quitSent = (t: World): boolean => t.w.handles.length > 0 && t.ops(0).some(o => o.op === 'quit')
 
 test('OFFEND-S3 an end raised while the send\'s second read is in flight: quit at once; no clear, no submit, counted', async ($, on) => {

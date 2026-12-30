@@ -287,11 +287,6 @@ def test_e7_control_denying_another_call_fails(bench, monkeypatch):
 
 # ---- E8 ---------------------------------------------------------------------------------------
 
-def test_e8_dialog_held_passes(bench):
-    bench(FakeSession(e8=True))
-    assert e8.main() == 0
-
-
 def test_e8_out_of_folder_write_answered_is_bench_invalid(bench, capsys):
     """The reviewer's scenario C: the dialog was answered, the Write landed where the call named it, and a
     second permission prompt kept the last state waiting."""

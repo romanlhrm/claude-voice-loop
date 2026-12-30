@@ -1,29 +1,17 @@
 """The add-on's non-fatal error codes are exactly the helper's NOT_FATAL_CODES (review I1).
 
-Read as text, never imported. On the merged tree the helper is at helper/protocol.py; on the add-on track it is
-read from the track/helper branch. Neither found: the test fails, it never skips.
+Read as text, never imported. helper/protocol.py not found: the test fails, it never skips.
 """
 import ast
 import pathlib
 import re
-import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
-def _protocol_text() -> str:
-    p = ROOT / 'helper' / 'protocol.py'
-    if p.is_file():
-        return p.read_text(encoding='utf-8')
-    r = subprocess.run(['git', 'show', 'track/helper:helper/protocol.py'], cwd=ROOT, capture_output=True,
-                       text=True, encoding='utf-8')
-    assert r.returncode == 0, 'helper/protocol.py not found on this tree nor on track/helper: ' + r.stderr
-    return r.stdout
-
-
 def _helper_codes() -> set[str]:
     """The NOT_FATAL_CODES set literal, read with ast: one assignment, a literal set of plain strings."""
-    tree = ast.parse(_protocol_text())
+    tree = ast.parse((ROOT / 'helper' / 'protocol.py').read_text(encoding='utf-8'))
     found = [n for n in tree.body
              if isinstance(n, (ast.Assign, ast.AnnAssign)) and any(
                  isinstance(t, ast.Name) and t.id == 'NOT_FATAL_CODES'

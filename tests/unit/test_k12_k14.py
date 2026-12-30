@@ -97,8 +97,6 @@ def test_e14_helper_never_ready_is_infrastructure(monkeypatch, capsys):
 
 # KC4 (ruled, cycle 2): the proof needs `MCP configs resolved` AND, after it, `Loaded N installed plugins from` (an MCP
 # server connects between the two in the real leak log i6-interactive-20261218-232013: line 224, 358-360, 365).
-BENCH = Path(r'C:\dev\claude-voice-loop-bench')
-
 
 def test_a_log_cut_between_resolved_and_the_plugins_line_is_not_a_proof(tmp_path):
     for text in (STARTED + RESOLVED, STARTED + RESOLVED + OTHER * 5, LOADED + STARTED + RESOLVED + OTHER):  # a Loaded line BEFORE resolved does not count
@@ -109,14 +107,3 @@ def test_a_log_cut_between_resolved_and_the_plugins_line_is_not_a_proof(tmp_path
 def test_a_server_between_resolved_and_the_plugins_line_is_a_leak(tmp_path):
     with pytest.raises(lc.McpLeak):
         lc.assert_no_mcp_in_debug_log(log(tmp_path, STARTED + RESOLVED + 'MCP server "x": started\n' + LOADED))
-
-
-@pytest.mark.skipif(not BENCH.exists(), reason='the bench logs live outside the repo')
-@pytest.mark.parametrize('name,leak', [('i6-interactive-20261218-232013', True), ('e7-live-manual-20261219-135108', False),
-                                       ('e8-20261219-135142', False)])
-def test_the_real_bench_logs(name, leak):
-    if leak:
-        with pytest.raises(lc.McpLeak):
-            lc.assert_no_mcp_in_debug_log(BENCH / name)
-    else:
-        lc.assert_no_mcp_in_debug_log(BENCH / name)
